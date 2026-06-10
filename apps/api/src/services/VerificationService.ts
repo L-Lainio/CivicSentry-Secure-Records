@@ -25,20 +25,21 @@ export function computeChecksum(payload: Record<string, unknown>): string {
 
 /** Verifies a record against its stored checksum and writes the result to the audit ledger. */
 export const VerificationService = {
-  verify(
+  async verify(
     actorId: string,
     resourceType: string,
     resourceId: string,
     payload: Record<string, unknown>,
     expectedChecksum: string
-  ): VerificationResult {
+  ): Promise<VerificationResult> {
     const checksum = computeChecksum(payload);
-    const verified = crypto.timingSafeEqual(
-      Buffer.from(checksum, 'hex'),
-      Buffer.from(expectedChecksum, 'hex')
-    );
 
-    LedgerService.append(
+    const isExpectedHex = /^[0-9a-fA-F]{64}$/.test(expectedChecksum);
+    const verified = isExpectedHex
+      ? crypto.timingSafeEqual(Buffer.from(checksum, 'hex'), Buffer.from(expectedChecksum, 'hex'))
+      : false;
+
+    await LedgerService.append(
       actorId,
       verified ? 'VERIFY_PASS' : 'VERIFY_FAIL',
       resourceType,

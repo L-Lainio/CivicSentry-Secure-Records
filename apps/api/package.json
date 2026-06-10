@@ -5,22 +5,26 @@
   "description": "CivicSentry Secure Records — zero-trust API",
   "main": "dist/index.js",
   "scripts": {
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "ts-node-dev --respawn src/index.ts",
     "lint": "eslint src --ext .ts"
   },
   "dependencies": {
+    "@prisma/client": "^5.22.0",
     "express": "^4.19.2",
-    "jsonwebtoken": "^9.0.2",
+    "express-rate-limit": "^7.3.1",
     "helmet": "^7.1.0",
-    "express-rate-limit": "^7.3.1"
+    "jsonwebtoken": "^9.0.2"
   },
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/jsonwebtoken": "^9.0.6",
     "@types/node": "^20.14.0",
-    "typescript": "^5.5.2",
-    "ts-node-dev": "^2.0.0"
+    "prisma": "^5.22.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.5.2"
   }
 }
