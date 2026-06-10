@@ -86,17 +86,17 @@ Create a local .env file for Docker Compose values.
 Use placeholders only in docs, for example:
 
 ```env
-POSTGRES_USER=change_me
-POSTGRES_PASSWORD=change_me
+POSTGRES_USER=local_db_user
+POSTGRES_PASSWORD=SET_IN_LOCAL_ENV_ONLY
 POSTGRES_DB=civicsentry
-DATABASE_URL=postgres://change_me:change_me@db:5432/civicsentry
+DATABASE_URL=SET_IN_LOCAL_ENV_ONLY
 
-JWT_SECRET=replace_with_long_random_value
+JWT_SECRET=SET_IN_LOCAL_ENV_ONLY
 
 COTALITY_BASE_URL=https://api.example.invalid
-COTALITY_API_KEY=replace_with_vendor_key
+COTALITY_API_KEY=SET_IN_LOCAL_ENV_ONLY
 
-CLOUDFLARE_TUNNEL_TOKEN=replace_with_tunnel_token
+CLOUDFLARE_TUNNEL_TOKEN=SET_IN_LOCAL_ENV_ONLY
 ```
 
 Do not commit real secrets or production credentials.
